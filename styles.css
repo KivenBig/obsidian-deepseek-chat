@@ -5,6 +5,8 @@
 	flex-direction: column;
 	height: 100%;
 	position: relative;
+	overflow: hidden;
+	background: var(--background-primary);
 }
 /* 覆盖 Obsidian 视图容器自带的内边距 */
 .workspace-leaf-content[data-type="deepseek-chat-view"] .view-content.dsc-root {
@@ -52,6 +54,7 @@
 /* 消息区 */
 .dsc-messages {
 	flex: 1;
+	min-height: 0;
 	overflow-y: auto;
 	padding: var(--size-4-3);
 	display: flex;
@@ -318,6 +321,8 @@
 
 /* 输入区 */
 .dsc-composer {
+	flex-shrink: 0;
+	background: var(--background-primary);
 	border-top: 1px solid var(--background-modifier-border);
 	padding: var(--size-4-2) var(--size-4-3) var(--size-4-3);
 	display: flex;
@@ -561,12 +566,20 @@
 	border-color: var(--text-error);
 }
 
+/* 桌面端右侧边栏避让 Obsidian 右下角浮动状态栏 */
+body:not(.is-mobile) .mod-right-split .dsc-composer {
+	padding-bottom: calc(var(--size-4-3) + var(--status-bar-height, 28px));
+}
+
 /* 手机 */
 .is-mobile .dsc-msg-actions {
 	opacity: 1;
 }
 .is-mobile .dsc-user {
 	max-width: 94%;
+}
+.is-mobile .dsc-composer {
+	padding-bottom: max(var(--size-4-3), env(safe-area-inset-bottom));
 }
 
 /* 笔记链接 */

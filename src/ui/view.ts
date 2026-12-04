@@ -76,7 +76,12 @@ export class ChatView extends ItemView {
 		const last = this.plugin.data.lastSessionId;
 		if (last) {
 			const loaded = await this.plugin.store.load(this.plugin.store.pathFor(last));
-			if (loaded) this.session = loaded;
+			if (loaded) {
+				if (loaded.options.vaultTools === undefined) {
+					loaded.options.vaultTools = this.s.vaultToolsEnabled && this.s.vaultToolsDefault && !loaded.options.webSearch;
+				}
+				this.session = loaded;
+			}
 		}
 		this.includeNote = this.s.activeNoteEnabled && this.s.activeNoteDefault;
 		this.build();
@@ -92,9 +97,10 @@ export class ChatView extends ItemView {
 	}
 
 	private freshSession(): Session {
+		const webSearch = this.s.webSearchEnabled && this.s.webSearchDefault;
 		return newSession(modelList(this.s)[0], {
-			webSearch: this.s.webSearchEnabled && this.s.webSearchDefault,
-			vaultTools: this.s.vaultToolsEnabled && this.s.vaultToolsDefault,
+			webSearch,
+			vaultTools: this.s.vaultToolsEnabled && this.s.vaultToolsDefault && !webSearch,
 			thinking: this.s.thinkingDefault,
 			effort: this.s.thinkingEffort,
 		}, t().untitled);

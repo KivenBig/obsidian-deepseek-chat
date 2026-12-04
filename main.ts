@@ -46,6 +46,11 @@ export default class DeepSeekChatPlugin extends Plugin {
 			this.data.vaultWriteConfirm = true;
 			this.data.settingsVersion = 3;
 		}
+		// v3 → v4：新会话默认开启「笔记库」开关（除非用户已把联网设为默认开启），避免开箱后模型说看不到库
+		if (this.data.settingsVersion < 4) {
+			if (!this.data.webSearchDefault) this.data.vaultToolsDefault = true;
+			this.data.settingsVersion = 4;
+		}
 		setLanguage(this.data.language);
 		const L = t();
 		this.store = new SessionStore(this.app, () => this.data.chatFolder);

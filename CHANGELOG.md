@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/). Release notes for each tag are taken from the matching section below.
 
+## 0.2.1
+
+- Enable the Vault toggle by default for new chats (migrating existing settings unless Web search is set as default), so the model can access vault tools out of the box
+- Add bottom clearance for the right sidebar composer on desktop so Obsidian's status bar does not cover the toolbar and send button
+- Fix mobile composer layout clipping and overlap when the on-screen keyboard is open
+
 ## 0.2.0
 
 - Vault write tools: add `create_note`, `append_note`, `edit_note`, and `update_note` (enabled by default with confirmation preview)
