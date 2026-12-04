@@ -5,7 +5,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 ## 0.2.1
 
 - Enable the Vault toggle by default for new chats (migrating existing settings unless Web search is set as default), so the model can access vault tools out of the box
-- Add bottom clearance for the right sidebar composer on desktop so Obsidian's status bar does not cover the toolbar and send button
+- Reserve bottom padding in desktop composer so Obsidian's floating status bar no longer covers the toolbar and send button
 - Fix mobile composer layout clipping and overlap when the on-screen keyboard is open
 
 ## 0.2.0

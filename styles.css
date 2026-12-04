@@ -329,6 +329,10 @@
 	flex-direction: column;
 	gap: var(--size-4-2);
 }
+/* 桌面端避让 Obsidian 右下角悬浮状态栏（.status-bar），防止底部工具栏和发送按钮被遮挡 */
+body:not(.is-mobile) .dsc-composer {
+	padding-bottom: calc(var(--size-4-3) + 32px);
+}
 .dsc-input {
 	width: 100%;
 	height: var(--dsc-input-height, auto);
@@ -422,7 +426,7 @@
 
 .dsc-toolbar {
 	display: flex;
-	align-items: center;
+	align-items: flex-end;
 	justify-content: space-between;
 	gap: var(--size-4-2);
 }
@@ -431,7 +435,15 @@
 	display: flex;
 	align-items: center;
 	gap: var(--size-4-1);
+}
+.dsc-toolbar-left {
+	flex: 1;
+	min-width: 0;
 	flex-wrap: wrap;
+}
+.dsc-toolbar-right {
+	flex-shrink: 0;
+	flex-wrap: nowrap;
 }
 .dsc-select {
 	font-size: var(--font-ui-smaller);
@@ -564,11 +576,6 @@
 .setting-item textarea.dsc-invalid,
 .setting-item textarea.dsc-invalid:focus {
 	border-color: var(--text-error);
-}
-
-/* 桌面端右侧边栏避让 Obsidian 右下角浮动状态栏 */
-body:not(.is-mobile) .mod-right-split .dsc-composer {
-	padding-bottom: calc(var(--size-4-3) + var(--status-bar-height, 28px));
 }
 
 /* 手机 */
